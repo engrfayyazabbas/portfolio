@@ -34,9 +34,37 @@ Write about the project here. What it does, why you built it, what you learned.
 
 ```yaml
 name: Fayyaz Abbas
-tagline: "Your tagline here"
+tagline: "Materials Engineering Undergrad | Learning Semiconductor Materials, Microfabrication & ML for Materials | Aiming for a career in semiconductor fabs|Exploring Electronics, Arduino & ESP Projects"
 bio: >
-  A short paragraph about yourself.
+  I'm a metallurgy and materials engineering undergrad at PIEAS, Islamabad, and somewhere along the way I got hooked on semiconductor manufacturing.
+
+ 
+
+Most of what I'm learning sits where materials, code, and electronics meet. Right now that looks like:
+
+ 
+
+→ Studying semiconductor materials and how they behave inside real devices.
+
+ → Learning how fabs actually make things: thin films, photolithography, microfabrication, and characterization.
+
+ → Experimenting with computational materials science and machine learning to make sense of materials and process data.
+
+ → Building small Arduino and ESP projects, mostly to understand electronics by breaking and fixing things myself.
+
+ → Building websites with AI coding agents from the command line, which has taught me a lot about how software comes together.
+
+ 
+
+I'm not an expert in any of this yet, and I'm fine with that. I learn best by building something, getting it wrong, and figuring out why.
+
+ 
+
+After my degree, I want to start my career in a semiconductor fab, ideally in process, materials, or fabrication engineering.
+
+ 
+
+GitHub: github.com/engrfayyazabbas
 email: fayyazabbas75@gmail.com
 links:
   github: https://github.com/engrfayyazabbas
