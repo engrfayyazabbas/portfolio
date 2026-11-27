@@ -69,6 +69,14 @@ h4 {
   -webkit-mask-image: radial-gradient(ellipse 75% 70% at 50% 30%, #000 35%, transparent 100%);
 }
 
+.die-grid {
+  background-image:
+    linear-gradient(to right, var(--border-strong) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--border-strong) 1px, transparent 1px);
+  background-size: 24px 24px;
+  background-position: center;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
