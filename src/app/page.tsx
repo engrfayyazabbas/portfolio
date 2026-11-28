@@ -1,6 +1,6 @@
 import { ProjectCard } from "@/components/ProjectCard";
 import { ButtonLink } from "@/components/ui/ButtonLink";
-import { FEATURED_PROJECTS } from "@/data/featured-projects";
+import { getFeaturedProjects } from "@/lib/projects";
 import { SITE } from "@/data/site";
 
 const SECTION = "mx-auto max-w-[1120px] px-4 sm:px-6 lg:px-8";
@@ -71,7 +71,9 @@ const FOCUS_TRACKS = [
   },
 ] as const;
 
-export default function HomePage() {
+export default async function HomePage() {
+  const featuredProjects = await getFeaturedProjects();
+
   return (
     <>
       {/* Hero */}
@@ -171,7 +173,7 @@ export default function HomePage() {
             </ButtonLink>
           </div>
           <ul className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {FEATURED_PROJECTS.map((project) => (
+            {featuredProjects.map((project) => (
               <li key={project.slug}>
                 <ProjectCard project={project} />
               </li>
