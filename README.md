@@ -40,6 +40,8 @@ Each file in `src/content/projects/` is a standalone project entry. Frontmatter 
 
 Production deployments are handled by Vercel. The site ships as a static export (`out/`).
 
+The contact form posts to Formspree. Set `NEXT_PUBLIC_FORMSPREE_ENDPOINT` in the Vercel project before building; when it is absent, the form is disabled and the page shows the email fallback.
+
 ## Contact
 
 - Email: fayyazabbas75@gmail.com
