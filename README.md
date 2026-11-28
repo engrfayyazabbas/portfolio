@@ -2,6 +2,8 @@
 
 Personal portfolio for Fayyaz Abbas, built with Next.js and published on Vercel.
 
+**Live site:** https://fayyazabbas.vercel.app
+
 ## Overview
 
 A statically generated site covering my work and interests at the intersection of metallurgy & materials engineering, semiconductor manufacturing, code, and electronics. All content is versioned in Git as Markdown; there is no database, CMS, or backend service.
