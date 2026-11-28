@@ -1,12 +1,13 @@
-import type { Metadata } from "next";
 import { ContactForm } from "@/components/ContactForm";
 import { SITE } from "@/data/site";
+import { createPageMetadata } from "@/lib/page-metadata";
 
-export const metadata: Metadata = {
+export const metadata = createPageMetadata({
   title: "Contact",
   description:
     "Get in touch with Fayyaz Abbas about semiconductors, hardware projects, or entry-level fab and process engineering roles.",
-};
+  path: "/contact",
+});
 
 const PAGE = "mx-auto max-w-[1120px] px-4 py-16 sm:px-6 sm:py-24 lg:px-8";
 

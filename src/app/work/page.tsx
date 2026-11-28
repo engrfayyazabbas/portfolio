@@ -1,12 +1,13 @@
-import type { Metadata } from "next";
 import { ProjectCard } from "@/components/ProjectCard";
+import { createPageMetadata } from "@/lib/page-metadata";
 import { getPublishedProjects } from "@/lib/projects";
 
-export const metadata: Metadata = {
+export const metadata = createPageMetadata({
   title: "Work",
   description:
     "Projects by Fayyaz Abbas across semiconductor materials, machine learning, electronics, and the web.",
-};
+  path: "/work",
+});
 
 export default async function WorkPage() {
   const projects = await getPublishedProjects();

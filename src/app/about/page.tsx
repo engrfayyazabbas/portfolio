@@ -1,12 +1,13 @@
-import type { Metadata } from "next";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { ABOUT_STORY, BACKGROUND, EDUCATION, SKILL_GROUPS } from "@/data/about";
+import { createPageMetadata } from "@/lib/page-metadata";
 
-export const metadata: Metadata = {
+export const metadata = createPageMetadata({
   title: "About",
   description:
     "Background, focus areas, and learning goals of Fayyaz Abbas, a materials engineering undergrad interested in semiconductor manufacturing.",
-};
+  path: "/about",
+});
 
 const PAGE = "mx-auto max-w-[720px] px-4 py-16 sm:px-6 sm:py-20 lg:px-8";
 const H2 = "text-2xl font-semibold tracking-[-0.025em] text-foreground sm:text-3xl";

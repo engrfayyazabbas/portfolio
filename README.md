@@ -19,8 +19,10 @@ A statically generated site covering my work and interests at the intersection o
 - `/` — introduction, focus tracks, featured work
 - `/work` — project index
 - `/work/[slug]` — build-time generated project detail pages
+- `/about` — background, focus areas, education
+- `/contact` — contact form and direct channels
 
-About and Contact sections are in progress.
+A styled 404 page is included, and `robots.txt` and `sitemap.xml` are generated at build time.
 
 ## Project structure
 
@@ -40,7 +42,7 @@ Each file in `src/content/projects/` is a standalone project entry. Frontmatter 
 
 Production deployments are handled by Vercel. The site ships as a static export (`out/`).
 
-The contact form posts to Formspree. Set `NEXT_PUBLIC_FORMSPREE_ENDPOINT` in the Vercel project before building; when it is absent, the form is disabled and the page shows the email fallback.
+Set `NEXT_PUBLIC_SITE_URL` in the Vercel project before building so canonical URLs, Open Graph metadata, `robots.txt`, and `sitemap.xml` use the production domain. `NEXT_PUBLIC_FORMSPREE_ENDPOINT` configures the contact form; when it is absent, the form is disabled and the page shows the email fallback.
 
 ## Contact
 

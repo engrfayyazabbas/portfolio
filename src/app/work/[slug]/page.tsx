@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ButtonLink } from "@/components/ui/ButtonLink";
+import { createPageMetadata } from "@/lib/page-metadata";
 import { getProjectBySlug, getPublishedProjects } from "@/lib/projects";
 
 // Static export: only slugs returned by generateStaticParams exist.
@@ -20,13 +21,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const project = await getProjectBySlug(slug);
 
   if (!project) {
-    return { title: "Project not found" };
+    return { title: "Project not found", robots: { index: false, follow: false } };
   }
 
-  return {
+  return createPageMetadata({
     title: project.title,
     description: project.summary,
-  };
+    path: `/work/${slug}`,
+  });
 }
 
 export default async function ProjectPage({ params }: Props) {

@@ -3,6 +3,7 @@ import { IBM_Plex_Sans, JetBrains_Mono, Space_Grotesk } from "next/font/google";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SITE } from "@/data/site";
+import { SITE_URL, absoluteUrl } from "@/lib/site-url";
 import "./globals.css";
 
 const spaceGrotesk = Space_Grotesk({
@@ -24,11 +25,35 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: SITE_URL,
   title: {
     default: SITE.name,
     template: `%s | ${SITE.name}`,
   },
   description: SITE.tagline,
+  applicationName: SITE.name,
+  keywords: [
+    "Fayyaz Abbas",
+    "materials engineering",
+    "semiconductor manufacturing",
+    "embedded electronics",
+    "portfolio",
+  ],
+  alternates: { canonical: "/" },
+  openGraph: {
+    title: SITE.name,
+    description: SITE.tagline,
+    url: absoluteUrl("/"),
+    siteName: SITE.name,
+    locale: "en_US",
+    type: "website",
+  },
+  twitter: {
+    card: "summary",
+    title: SITE.name,
+    description: SITE.tagline,
+  },
+  robots: { index: true, follow: true },
 };
 
 export default function RootLayout({
