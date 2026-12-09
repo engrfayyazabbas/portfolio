@@ -44,7 +44,7 @@ Each file in `src/content/projects/` is a standalone project entry. Frontmatter 
 
 Production deployments are handled by Vercel. The site ships as a static export (`out/`).
 
-Set `NEXT_PUBLIC_SITE_URL` in the Vercel project before building so canonical URLs, Open Graph metadata, `robots.txt`, and `sitemap.xml` use the production domain. `NEXT_PUBLIC_FORMSPREE_ENDPOINT` configures the contact form; when it is absent, the form is disabled and the page shows the email fallback.
+Set `NEXT_PUBLIC_SITE_URL` in the Vercel project before building so canonical URLs, Open Graph metadata, `robots.txt`, and `sitemap.xml` use the production domain. The contact form submits directly to Web3Forms; its access key is embedded in the client form as required by the hosted service.
 
 ## Contact
 

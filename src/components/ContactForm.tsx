@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import { SITE } from "@/data/site";
 
 type FieldErrors = {
   name?: string;
@@ -10,6 +9,7 @@ type FieldErrors = {
 };
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const WEB3FORMS_ACCESS_KEY = "4b6a13db-d2f1-4267-b92b-126a841fda6d";
 
 const LABEL = "block text-sm font-medium text-foreground";
 const INPUT =
@@ -19,7 +19,6 @@ const SUBMIT =
   "inline-flex min-h-11 items-center justify-center rounded-[4px] border border-accent bg-accent px-5 text-sm font-medium text-accent-contrast transition-colors duration-150 hover:border-accent-hover hover:bg-accent-hover disabled:cursor-not-allowed disabled:border-border disabled:bg-surface-subtle disabled:text-muted";
 
 export function ContactForm() {
-  const endpoint = process.env.NEXT_PUBLIC_FORMSPREE_ENDPOINT;
   const [errors, setErrors] = useState<FieldErrors>({});
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [status, setStatus] = useState<"idle" | "submitting" | "success">("idle");
@@ -55,26 +54,19 @@ export function ContactForm() {
       return;
     }
 
-    if (!endpoint) {
-      setSubmitError(`The form isn't connected yet. Please email ${SITE.email} directly.`);
-      return;
-    }
-
     setStatus("submitting");
 
     try {
-      const response = await fetch(endpoint, {
+      const formData = new FormData(form);
+      formData.append("access_key", WEB3FORMS_ACCESS_KEY);
+
+      const response = await fetch("https://api.web3forms.com/submit", {
         method: "POST",
-        headers: {
-          Accept: "application/json",
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({ name, email, message, _gotcha: gotcha }),
+        body: formData,
       });
 
-      if (!response.ok) {
-        throw new Error(`Form submission failed: ${response.status}`);
-      }
+      const result: { success?: boolean } = await response.json();
+      if (!response.ok || !result.success) throw new Error("Form submission failed");
 
       form.reset();
       setStatus("success");
@@ -94,12 +86,6 @@ export function ContactForm() {
       }}
       className="rounded-[6px] border border-border bg-surface p-6 sm:p-8"
     >
-      {!endpoint ? (
-        <p className="mb-6 rounded-[4px] border border-border bg-surface-subtle p-3 text-sm text-muted">
-          The form endpoint isn&apos;t configured yet. Use the email link on this page for now.
-        </p>
-      ) : null}
-
       <div>
         <label htmlFor="contact-name" className={LABEL}>
           Name
@@ -177,7 +163,7 @@ export function ContactForm() {
       </div>
 
       <div className="mt-6">
-        <button type="submit" disabled={!endpoint || status === "submitting"} className={SUBMIT}>
+        <button type="submit" disabled={status === "submitting"} className={SUBMIT}>
           {status === "submitting" ? "Sending..." : "Send message"}
         </button>
       </div>
