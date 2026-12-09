@@ -10,6 +10,8 @@ const FRONTMATTER = /^---\r?\n([\s\S]*?)\r?\n---\r?\n?/;
 export type Project = ProjectSummary & {
   liveUrl?: string;
   repoUrl?: string;
+  projectUrl?: string;
+  projectUrlLabel?: string;
   featured: boolean;
   draft: boolean;
   bodyHtml: string;
@@ -77,6 +79,8 @@ async function readProject(fileName: string): Promise<Project> {
     imageAlt,
     liveUrl: optionalString(frontmatter.liveUrl, "liveUrl", slug),
     repoUrl: optionalString(frontmatter.repoUrl, "repoUrl", slug),
+    projectUrl: optionalString(frontmatter.projectUrl, "projectUrl", slug),
+    projectUrlLabel: optionalString(frontmatter.projectUrlLabel, "projectUrlLabel", slug),
     featured: readBoolean(frontmatter.featured, "featured", slug),
     draft: readBoolean(frontmatter.draft, "draft", slug),
     bodyHtml: marked.parse(source.slice(match[0].length), { async: false }),

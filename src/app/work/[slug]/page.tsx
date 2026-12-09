@@ -64,7 +64,7 @@ export default async function ProjectPage({ params }: Props) {
           </ul>
         ) : null}
 
-        {project.liveUrl || project.repoUrl ? (
+        {project.liveUrl || project.repoUrl || project.projectUrl ? (
           <div className="mt-6 flex flex-wrap gap-3">
             {project.liveUrl ? (
               <ButtonLink href={project.liveUrl} variant="secondary">
@@ -74,6 +74,11 @@ export default async function ProjectPage({ params }: Props) {
             {project.repoUrl ? (
               <ButtonLink href={project.repoUrl} variant="secondary">
                 GitHub repo
+              </ButtonLink>
+            ) : null}
+            {project.projectUrl ? (
+              <ButtonLink href={project.projectUrl} variant="secondary">
+                {project.projectUrlLabel ?? "Project page"}
               </ButtonLink>
             ) : null}
           </div>
